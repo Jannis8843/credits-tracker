@@ -26,7 +26,7 @@ interface DashboardStats {
 
 interface DashboardViewProps {
   stats: DashboardStats;
-  onAddEntry: () => void;
+  onAddEntry: (initialType?: 'usage' | 'correction') => void;
   profileSelector?: ReactNode;
 }
 
@@ -257,7 +257,7 @@ export const DashboardView = ({ stats, onAddEntry, profileSelector }: DashboardV
         <Button 
           size="lg" 
           className="h-14 text-base gap-2 rounded-2xl bg-gradient-to-br from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30"
-          onClick={onAddEntry}
+          onClick={() => onAddEntry('usage')}
         >
           <Minus className="h-5 w-5" />
           {t('subtractCredits')}
@@ -266,7 +266,7 @@ export const DashboardView = ({ stats, onAddEntry, profileSelector }: DashboardV
           size="lg" 
           variant="outline"
           className="h-14 text-base gap-2 rounded-2xl border-2 border-success/50 text-success bg-success/5 hover:bg-success hover:text-success-foreground hover:border-success shadow-lg shadow-success/10 hover:shadow-xl hover:shadow-success/20"
-          onClick={onAddEntry}
+          onClick={() => onAddEntry('correction')}
         >
           <Plus className="h-5 w-5" />
           {t('correction')}

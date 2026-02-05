@@ -15,6 +15,7 @@ import { LanguageOnboardingDialog } from '@/components/LanguageOnboardingDialog'
 const Index = () => {
   const [currentView, setCurrentView] = useState<View>('dashboard');
   const [showAddEntry, setShowAddEntry] = useState(false);
+  const [addEntryType, setAddEntryType] = useState<'usage' | 'correction'>('usage');
   const [showProfileManager, setShowProfileManager] = useState(false);
 
   const {
@@ -61,6 +62,11 @@ const Index = () => {
   // Apply color theme
   useColorTheme(settings.colorTheme, isDarkMode);
 
+  const handleOpenAddEntry = (initialType: 'usage' | 'correction' = 'usage') => {
+    setAddEntryType(initialType);
+    setShowAddEntry(true);
+  };
+
   const handleAddEntry = (amount: number, type: 'usage' | 'correction', note?: string) => {
     addEntry(amount, type, note);
   };
@@ -71,7 +77,7 @@ const Index = () => {
         return (
           <DashboardView 
             stats={stats} 
-            onAddEntry={() => setShowAddEntry(true)}
+            onAddEntry={handleOpenAddEntry}
             profileSelector={
               <ProfileSelector
                 profiles={profiles}
@@ -133,6 +139,7 @@ const Index = () => {
         isOpen={showAddEntry}
         onClose={() => setShowAddEntry(false)}
         onSubmit={handleAddEntry}
+        initialType={addEntryType}
       />
 
       <ProfileManagerDialog

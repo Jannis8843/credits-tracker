@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Plus, Minus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,13 +11,21 @@ interface AddEntryDialogProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (amount: number, type: 'usage' | 'correction', note?: string) => void;
+  initialType?: 'usage' | 'correction';
 }
 
-export const AddEntryDialog = ({ isOpen, onClose, onSubmit }: AddEntryDialogProps) => {
+export const AddEntryDialog = ({ isOpen, onClose, onSubmit, initialType = 'usage' }: AddEntryDialogProps) => {
   const { t, language } = useLanguage();
   const [amount, setAmount] = useState('');
-  const [type, setType] = useState<'usage' | 'correction'>('usage');
+  const [type, setType] = useState<'usage' | 'correction'>(initialType);
   const [note, setNote] = useState('');
+
+  // Update type when initialType changes (dialog opens with different type)
+  useEffect(() => {
+    if (isOpen) {
+      setType(initialType);
+    }
+  }, [isOpen, initialType]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
