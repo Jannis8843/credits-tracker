@@ -1,11 +1,17 @@
 import { useState, useEffect } from 'react';
-import { Plus, Minus, X } from 'lucide-react';
+import { Plus, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/hooks/useLanguage';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
 interface AddEntryDialogProps {
   isOpen: boolean;
@@ -39,31 +45,13 @@ export const AddEntryDialog = ({ isOpen, onClose, onSubmit, initialType = 'usage
     }
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:items-center sm:pt-0">
-      {/* Backdrop with animated blur */}
-      <div 
-        className="fixed inset-0 bg-background/60 animate-backdrop-blur-in"
-        onClick={onClose}
-      />
-      
-      {/* Dialog with spring animation and enhanced glassmorphism */}
-      <div className="relative z-50 w-full max-w-md mx-4 animate-dialog-spring-in rounded-2xl bg-gradient-to-br from-card via-card to-card/90 border border-border/50 backdrop-blur-xl p-6 shadow-2xl">
-        {/* Subtle glow effect behind dialog */}
-        <div className="absolute -inset-1 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 rounded-3xl blur-xl opacity-60 -z-10" />
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-md mx-4 rounded-2xl bg-gradient-to-br from-card via-card to-card/90 border border-border/50 backdrop-blur-xl p-6 shadow-2xl">
+        <DialogHeader>
+          <DialogTitle className="text-xl font-semibold">{t('addEntry')}</DialogTitle>
+        </DialogHeader>
         
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-xl font-semibold">{t('addEntry')}</h2>
-          <button 
-            onClick={onClose}
-            className="rounded-full p-2 hover:bg-secondary transition-colors active:scale-95"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Type Toggle */}
           <div className="flex gap-2">
@@ -110,7 +98,6 @@ export const AddEntryDialog = ({ isOpen, onClose, onSubmit, initialType = 'usage
               }}
               placeholder={language === 'de' ? 'z.B. 50' : 'e.g. 50'}
               className="text-lg h-12"
-              autoFocus
             />
           </div>
 
@@ -136,7 +123,7 @@ export const AddEntryDialog = ({ isOpen, onClose, onSubmit, initialType = 'usage
             {type === 'usage' ? t('subtractCredits') : (language === 'de' ? 'Credits gutschreiben' : 'Add credits')}
           </Button>
         </form>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
