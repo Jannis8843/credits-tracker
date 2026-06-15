@@ -1,4 +1,4 @@
-# Welcome to your Lovable project
+# Welcome to your Lovable project (Hi, my own edith)
 
 ## Project info
 
